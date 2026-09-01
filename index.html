@@ -210,8 +210,13 @@
             submitBtn.classList.add('opacity-70', 'cursor-not-allowed');
 
             // ⚠️ 請確保呢度係你真實嘅 n8n Webhook URL
-            const BASE_URL = "http://127.0.0.1:5678"; 
-            const WEBHOOK_PATH = "webhook-test";
+            //const BASE_URL = "http://127.0.0.1:5678"; 
+            //const WEBHOOK_PATH = "webhook-test";
+            
+            const BASE_URL = "https://n8n.dev.timotivego.com"; 
+            const WEBHOOK_PATH = "webhook";
+            
+            
             const endpoint = `${BASE_URL}/${WEBHOOK_PATH}/xperience-hipaa`;
 
             // Prepare FormData

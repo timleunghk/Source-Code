@@ -39,12 +39,12 @@
         },
         "options": {}
       },
-      "id": "02e7e6d7-3ccd-49de-b66d-1c21b53e4fb0",
+      "id": "4ff94e33-8434-4c5f-9f85-aab32314a12b",
       "name": "Set Variables",
       "type": "n8n-nodes-base.set",
       "position": [
-        -1376,
-        -288
+        768,
+        -144
       ],
       "typeVersion": 3.4
     },
@@ -52,12 +52,12 @@
       "parameters": {
         "functionCode": "return items.map(item => {\n  // Specify the exact binary property name you want to extract\n  const targetKey = 'jd_post_file'; \n\n  // Check if this binary property exists in the current item\n  if (item.binary && item.binary[targetKey]) {\n    const fileData = item.binary[targetKey];\n    const fileName = fileData.fileName;\n    const extension = fileName.split('.').pop().toLowerCase();\n\n    return {\n      json: {\n        filename: fileName,\n        fileExtension: extension,\n      },\n      binary: {\n        // We output it as 'data' so downstream nodes can easily process it\n        jd_post_file: fileData, \n      },\n    };\n  }\n  \n  // If the file isn't found, return the item as is (or return null to drop it)\n  return item; \n});\n\n"
       },
-      "id": "4e2d993e-ba98-44e0-a3d1-3b59b6983711",
+      "id": "e150a3b9-8af4-4234-a64e-7e4ff55ebc51",
       "name": "JD",
       "type": "n8n-nodes-base.function",
       "position": [
-        -1168,
-        -288
+        976,
+        -144
       ],
       "typeVersion": 1
     },
@@ -67,12 +67,12 @@
         "binaryPropertyName": "=jd_post_file",
         "options": {}
       },
-      "id": "a72539f5-f05d-44c2-a25c-fdac9343e3c1",
+      "id": "3758cc27-76c5-440a-83bb-e04f7fb70376",
       "name": "PDF_JD",
       "type": "n8n-nodes-base.extractFromFile",
       "position": [
-        -976,
-        -288
+        1168,
+        -144
       ],
       "typeVersion": 1.1
     },
@@ -86,35 +86,11 @@
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
       "position": [
-        -496,
-        -288
+        1648,
+        -144
       ],
-      "id": "1b9150a4-4417-46a9-a642-4eeb356f3cf5",
+      "id": "7bd67b14-988d-438a-ab3b-c5338d9682a4",
       "name": "Extract JD"
-    },
-    {
-      "parameters": {
-        "model": "gpt-5.4",
-        "options": {
-          "maxTokens": 7000,
-          "temperature": 0,
-          "topP": 0.5
-        }
-      },
-      "type": "@n8n/n8n-nodes-langchain.lmChatAzureOpenAi",
-      "typeVersion": 1,
-      "position": [
-        -496,
-        -64
-      ],
-      "id": "052b3a27-56d7-4fac-aa30-0627e46ec307",
-      "name": "Azure OpenAI Chat Model1",
-      "credentials": {
-        "azureOpenAiApi": {
-          "id": "EboPghdggcNzGXM2",
-          "name": "Azure Open AI account"
-        }
-      }
     },
     {
       "parameters": {
@@ -133,10 +109,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        -752,
-        -288
+        1392,
+        -144
       ],
-      "id": "2b6ad311-623d-4a7f-8934-b698cd362529",
+      "id": "c18762d4-538f-4fd8-8f98-3da8d3d4ca5f",
       "name": "Edit Fields"
     },
     {
@@ -147,10 +123,10 @@
       "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
       "typeVersion": 1.3,
       "position": [
-        -320,
-        -64
+        1824,
+        80
       ],
-      "id": "c9e805d3-ca4e-4d70-bfd4-3099b0272ef9",
+      "id": "abeac7f3-0044-4b19-9e47-fabf1b3291c0",
       "name": "Structured Output Parser"
     },
     {
@@ -160,10 +136,10 @@
       "type": "n8n-nodes-base.executeWorkflowTrigger",
       "typeVersion": 1.1,
       "position": [
-        -1600,
-        -288
+        544,
+        -144
       ],
-      "id": "6a63ec0a-3f67-4d31-a5f8-eb5689c73a08",
+      "id": "6433fac8-957f-4fab-99d5-fd240200ddb8",
       "name": "SubWorkFlow Start"
     },
     {
@@ -175,11 +151,35 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        -160,
-        -288
+        1984,
+        -144
       ],
-      "id": "dcca3a06-400d-4770-b26a-f93071d0e114",
+      "id": "31b70193-3487-45be-bb8c-e9a88cd36231",
       "name": "SubWorkflow Output"
+    },
+    {
+      "parameters": {
+        "model": "glm-5.3:cloud",
+        "options": {
+          "temperature": 0,
+          "topP": 0.5,
+          "numPredict": 7000
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        1648,
+        80
+      ],
+      "id": "518ce168-fe84-491f-babf-6e42b2068487",
+      "name": "Ollama Chat Model",
+      "credentials": {
+        "ollamaApi": {
+          "id": "yXJ786iVsZtWlTTG",
+          "name": "Ollama account"
+        }
+      }
     }
   ],
   "pinData": {},
@@ -212,17 +212,6 @@
           {
             "node": "Edit Fields",
             "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Azure OpenAI Chat Model1": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Extract JD",
-            "type": "ai_languageModel",
             "index": 0
           }
         ]
@@ -271,19 +260,38 @@
           }
         ]
       ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Extract JD",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
-  "active": false,
+  "active": true,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
     "availableInMCP": false
   },
-  "versionId": "8160d04e-8c71-4b98-bb44-a550e6c9d267",
+  "versionId": "d336f957-21a2-443f-855d-c6e0d12d7006",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "3d8809dc8963dcd69511a04dc9ba3b2805dbf7ebb4e574e80850adf3f13b73e6"
+    "instanceId": "e55f9d4e0fde9888179ce94b9506a0957d6ab9fb4d4c14313727480b04b2f0f9"
   },
-  "id": "etZ896Qn2P4gl8CH",
-  "tags": []
+  "nodeGroups": [],
+  "id": "53dnafdrBPD64jen",
+  "tags": [
+    {
+      "updatedAt": "2026-09-01T03:54:30.658Z",
+      "createdAt": "2026-09-01T03:54:30.658Z",
+      "id": "zZHXQDyFvls8IpQJ",
+      "name": "XPerience"
+    }
+  ]
 }
